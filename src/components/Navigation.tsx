@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Search, Menu, User, BookOpen, Users, BrainCircuit } from "lucide-react";
 import { useState } from "react";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,12 +38,27 @@ const Navigation = () => {
 
           {/* Auth Buttons */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" className="text-muted-foreground hover:text-primary">
-              Sign In
-            </Button>
-            <Button className="btn-hero px-6">
-              Sign Up
-            </Button>
+            <SignedOut>
+              <SignInButton mode="modal">
+                <Button variant="ghost" className="text-muted-foreground hover:text-primary">
+                  Sign In
+                </Button>
+              </SignInButton>
+              <SignInButton mode="modal">
+                <Button className="btn-hero px-6">
+                  Sign Up
+                </Button>
+              </SignInButton>
+            </SignedOut>
+            <SignedIn>
+              <UserButton 
+                appearance={{
+                  elements: {
+                    avatarBox: "w-10 h-10"
+                  }
+                }}
+              />
+            </SignedIn>
           </div>
 
           {/* Mobile Menu Button */}
@@ -74,12 +90,29 @@ const Navigation = () => {
                 Help
               </a>
               <div className="pt-4 border-t border-border space-y-2">
-                <Button variant="ghost" className="w-full justify-start">
-                  Sign In
-                </Button>
-                <Button className="btn-hero w-full">
-                  Sign Up
-                </Button>
+                <SignedOut>
+                  <SignInButton mode="modal">
+                    <Button variant="ghost" className="w-full justify-start">
+                      Sign In
+                    </Button>
+                  </SignInButton>
+                  <SignInButton mode="modal">
+                    <Button className="btn-hero w-full">
+                      Sign Up
+                    </Button>
+                  </SignInButton>
+                </SignedOut>
+                <SignedIn>
+                  <div className="flex items-center justify-center pt-2">
+                    <UserButton 
+                      appearance={{
+                        elements: {
+                          avatarBox: "w-10 h-10"
+                        }
+                      }}
+                    />
+                  </div>
+                </SignedIn>
               </div>
             </div>
           </div>
