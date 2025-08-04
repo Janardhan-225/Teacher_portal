@@ -84,10 +84,8 @@ export const TeacherCard = ({ teacher }: TeacherCardProps) => {
   };
 
   const handleViewProfile = () => {
-    toast({
-      title: "Profile view",
-      description: `Opening detailed profile for ${teacher.name}`,
-    });
+    // Navigate to teacher profile
+    window.location.href = `/teacher/${teacher.id}`;
   };
 
   return (
