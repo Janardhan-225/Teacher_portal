@@ -20,10 +20,10 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-foreground hover:text-primary transition-colors">
+            <a href="/" className="text-foreground hover:text-primary transition-colors">
               Home
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
+            <a href="/browse-teachers" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
               <BookOpen className="w-4 h-4" />
               <span>Browse Teachers</span>
             </a>
@@ -77,10 +77,10 @@ const Navigation = () => {
         {isMenuOpen && (
           <div className="md:hidden absolute top-16 left-0 right-0 glass-card border-t border-border">
             <div className="px-4 py-4 space-y-4">
-              <a href="#" className="block text-foreground hover:text-primary">
+              <a href="/" className="block text-foreground hover:text-primary">
                 Home
               </a>
-              <a href="#" className="block text-muted-foreground hover:text-primary">
+              <a href="/browse-teachers" className="block text-muted-foreground hover:text-primary">
                 Browse Teachers
               </a>
               <a href="#" className="block text-muted-foreground hover:text-primary">
