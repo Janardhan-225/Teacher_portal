@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import BrowseTeachers from "./pages/BrowseTeachers";
 import TeacherProfile from "./pages/TeacherProfile";
+import JobBoard from "./pages/JobBoard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/browse-teachers" element={<BrowseTeachers />} />
           <Route path="/teacher/:id" element={<TeacherProfile />} />
+          <Route path="/jobs" element={<JobBoard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Search, Menu, User, BookOpen, Users, BrainCircuit } from "lucide-react";
 import { useState } from "react";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
+import { Link } from "react-router-dom";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,20 +21,20 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="/" className="text-foreground hover:text-primary transition-colors">
+            <Link to="/" className="text-foreground hover:text-primary transition-colors">
               Home
-            </a>
-            <a href="/browse-teachers" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
+            </Link>
+            <Link to="/browse-teachers" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
               <BookOpen className="w-4 h-4" />
               <span>Browse Teachers</span>
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
+            </Link>
+            <Link to="/jobs" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
               <Users className="w-4 h-4" />
               <span>Job Board</span>
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            </Link>
+            <Link to="#" className="text-muted-foreground hover:text-primary transition-colors">
               Help
-            </a>
+            </Link>
           </div>
 
           {/* Auth Buttons */}
@@ -77,18 +78,18 @@ const Navigation = () => {
         {isMenuOpen && (
           <div className="md:hidden absolute top-16 left-0 right-0 glass-card border-t border-border">
             <div className="px-4 py-4 space-y-4">
-              <a href="/" className="block text-foreground hover:text-primary">
+              <Link to="/" className="block text-foreground hover:text-primary">
                 Home
-              </a>
-              <a href="/browse-teachers" className="block text-muted-foreground hover:text-primary">
+              </Link>
+              <Link to="/browse-teachers" className="block text-muted-foreground hover:text-primary">
                 Browse Teachers
-              </a>
-              <a href="#" className="block text-muted-foreground hover:text-primary">
+              </Link>
+              <Link to="/jobs" className="block text-muted-foreground hover:text-primary">
                 Job Board
-              </a>
-              <a href="#" className="block text-muted-foreground hover:text-primary">
+              </Link>
+              <Link to="#" className="block text-muted-foreground hover:text-primary">
                 Help
-              </a>
+              </Link>
               <div className="pt-4 border-t border-border space-y-2">
                 <SignedOut>
                   <SignInButton mode="modal">
