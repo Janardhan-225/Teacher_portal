@@ -32,6 +32,9 @@ const Navigation = () => {
               <Users className="w-4 h-4" />
               <span>Job Board</span>
             </Link>
+            <Link to="/institute" className="text-muted-foreground hover:text-primary transition-colors">
+              Institute Hub
+            </Link>
             <Link to="#" className="text-muted-foreground hover:text-primary transition-colors">
               Help
             </Link>
@@ -86,6 +89,9 @@ const Navigation = () => {
               </Link>
               <Link to="/jobs" className="block text-muted-foreground hover:text-primary">
                 Job Board
+              </Link>
+              <Link to="/institute" className="block text-muted-foreground hover:text-primary">
+                Institute Hub
               </Link>
               <Link to="#" className="block text-muted-foreground hover:text-primary">
                 Help
