@@ -9,6 +9,7 @@ import TeacherProfile from "./pages/TeacherProfile";
 import JobBoard from "./pages/JobBoard";
 import InstituteHub from "./pages/InstituteHub";
 import TeacherDashboard from "./pages/TeacherDashboard";
+import StudentDashboard from "./pages/StudentDashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/jobs" element={<JobBoard />} />
           <Route path="/institute" element={<InstituteHub />} />
           <Route path="/teacher-dashboard" element={<TeacherDashboard />} />
+          <Route path="/student-dashboard" element={<StudentDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -93,6 +93,9 @@ const Navigation = () => {
               <Link to="/institute" className="block text-muted-foreground hover:text-primary">
                 Institute Hub
               </Link>
+              <Link to="/student-dashboard" className="block text-muted-foreground hover:text-primary">
+                Student Hub
+              </Link>
               <Link to="#" className="block text-muted-foreground hover:text-primary">
                 Help
               </Link>
