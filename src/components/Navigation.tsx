@@ -70,6 +70,8 @@ const Navigation = () => {
                     avatarBox: "w-10 h-10"
                   }
                 }}
+                userProfileMode="navigation"
+                userProfileUrl="/profile"
               />
             </SignedIn>
           </div>
@@ -107,6 +109,9 @@ const Navigation = () => {
               </Link>
               <Link to="/notifications" className="block text-muted-foreground hover:text-primary">
                 Notifications
+              </Link>
+              <Link to="/profile" className="block text-muted-foreground hover:text-primary">
+                Profile
               </Link>
               <Link to="#" className="block text-muted-foreground hover:text-primary">
                 Help
