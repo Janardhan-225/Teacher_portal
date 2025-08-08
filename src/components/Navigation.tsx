@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Search, Menu, User, BookOpen, Users, BrainCircuit } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Search, Menu, User, BookOpen, Users, BrainCircuit, Bell } from "lucide-react";
 import { useState } from "react";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
 import { Link } from "react-router-dom";
@@ -55,6 +56,14 @@ const Navigation = () => {
               </SignInButton>
             </SignedOut>
             <SignedIn>
+              <Button variant="ghost" size="icon" asChild>
+                <Link to="/notifications" className="relative">
+                  <Bell className="h-5 w-5" />
+                  <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs">
+                    3
+                  </Badge>
+                </Link>
+              </Button>
               <UserButton 
                 appearance={{
                   elements: {
@@ -95,6 +104,9 @@ const Navigation = () => {
               </Link>
               <Link to="/student-dashboard" className="block text-muted-foreground hover:text-primary">
                 Student Hub
+              </Link>
+              <Link to="/notifications" className="block text-muted-foreground hover:text-primary">
+                Notifications
               </Link>
               <Link to="#" className="block text-muted-foreground hover:text-primary">
                 Help
