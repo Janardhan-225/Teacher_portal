@@ -159,8 +159,15 @@ const JobGrid = ({ filters }: JobGridProps) => {
       }
 
       // Salary filter (simplified for demo)
-      const salaryNum = parseInt(job.salary.replace(/[₹,\s-]/g, '').split('0')[0]) * 100000;
-      if (salaryNum < filters.salaryRange[0] || salaryNum > filters.salaryRange[1]) {
+      const jobSalaryParts = job.salary.replace(/[₹,\s]/g, '').split('-');
+      const minJobSalary = parseInt(jobSalaryParts[0]) * 1000;
+      const maxJobSalary = jobSalaryParts.length > 1 ? parseInt(jobSalaryParts[1]) * 1000 : minJobSalary;
+
+      const filterMinSalary = filters.salaryRange[0];
+      const filterMaxSalary = filters.salaryRange[1];
+
+      // Check for overlap: [filterMin, filterMax] overlaps with [jobMin, jobMax]
+      if (maxJobSalary < filterMinSalary || minJobSalary > filterMaxSalary) {
         return false;
       }
 
@@ -171,15 +178,15 @@ const JobGrid = ({ filters }: JobGridProps) => {
     switch (filters.sortBy) {
       case "salary-high":
         filtered.sort((a, b) => {
-          const salaryA = parseInt(a.salary.replace(/[₹,\s-]/g, '').split('0')[0]);
-          const salaryB = parseInt(b.salary.replace(/[₹,\s-]/g, '').split('0')[0]);
+          const salaryA = parseInt(a.salary.replace(/[₹,\s-]/g, '').split('-')[0]);
+          const salaryB = parseInt(b.salary.replace(/[₹,\s-]/g, '').split('-')[0]);
           return salaryB - salaryA;
         });
         break;
       case "salary-low":
         filtered.sort((a, b) => {
-          const salaryA = parseInt(a.salary.replace(/[₹,\s-]/g, '').split('0')[0]);
-          const salaryB = parseInt(b.salary.replace(/[₹,\s-]/g, '').split('0')[0]);
+          const salaryA = parseInt(a.salary.replace(/[₹,\s-]/g, '').split('-')[0]);
+          const salaryB = parseInt(b.salary.replace(/[₹,\s-]/g, '').split('-')[0]);
           return salaryA - salaryB;
         });
         break;

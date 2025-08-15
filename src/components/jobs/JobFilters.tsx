@@ -61,10 +61,10 @@ const JobFilters = ({ filters, setFilters }: JobFiltersProps) => {
         </CardHeader>
         <CardContent>
           <Select value={filters.sortBy} onValueChange={(value) => setFilters({ ...filters, sortBy: value })}>
-            <SelectTrigger>
+            <SelectTrigger className="transition-all duration-300 ease-in-out">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="transition-all duration-300 ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]">
               <SelectItem value="newest">Newest First</SelectItem>
               <SelectItem value="salary-high">Highest Salary</SelectItem>
               <SelectItem value="salary-low">Lowest Salary</SelectItem>
@@ -81,7 +81,7 @@ const JobFilters = ({ filters, setFilters }: JobFiltersProps) => {
         </CardHeader>
         <CardContent className="space-y-3">
           {subjects.map((subject) => (
-            <div key={subject} className="flex items-center space-x-2">
+            <div key={subject} className="flex items-center space-x-2 transition-all duration-300 ease-in-out transform hover:scale-[1.02]">
               <Checkbox
                 id={subject}
                 checked={filters.subjects.includes(subject)}
@@ -182,12 +182,12 @@ const JobFilters = ({ filters, setFilters }: JobFiltersProps) => {
           <CardTitle className="text-sm">Experience Required</CardTitle>
         </CardHeader>
         <CardContent>
-          <Select value={filters.experience} onValueChange={(value) => setFilters({ ...filters, experience: value })}>
+          <Select value={filters.experience} onValueChange={(value) => setFilters({ ...filters, experience: value === "all" ? "" : value })}>
             <SelectTrigger>
               <SelectValue placeholder="Any experience" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Any experience</SelectItem>
+              <SelectItem value="all">Any experience</SelectItem>
               <SelectItem value="entry">Entry Level (0-2 years)</SelectItem>
               <SelectItem value="mid">Mid Level (3-5 years)</SelectItem>
               <SelectItem value="senior">Senior Level (5+ years)</SelectItem>

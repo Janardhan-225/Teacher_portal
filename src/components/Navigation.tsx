@@ -2,11 +2,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, Menu, User, BookOpen, Users, BrainCircuit, Bell } from "lucide-react";
 import { useState } from "react";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
+import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/clerk-react";
 import { Link } from "react-router-dom";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, isSignedIn } = useUser();
+
+  const isAdmin = isSignedIn && user?.publicMetadata?.role === 'admin'; // Assuming 'admin' role is stored in publicMetadata
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b">
@@ -39,6 +42,12 @@ const Navigation = () => {
             <Link to="#" className="text-muted-foreground hover:text-primary transition-colors">
               Help
             </Link>
+            {isAdmin && (
+              <Link to="/admin" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-1">
+                <Badge variant="destructive" className="text-xs">Admin</Badge>
+                <span className="ml-1">Panel</span>
+              </Link>
+            )}
           </div>
 
           {/* Auth Buttons */}
@@ -113,6 +122,12 @@ const Navigation = () => {
               <Link to="/profile" className="block text-muted-foreground hover:text-primary">
                 Profile
               </Link>
+              {isAdmin && (
+                <Link to="/admin" className="block text-muted-foreground hover:text-primary flex items-center space-x-1">
+                  <Badge variant="destructive" className="text-xs">Admin</Badge>
+                  <span className="ml-1">Panel</span>
+                </Link>
+              )}
               <Link to="#" className="block text-muted-foreground hover:text-primary">
                 Help
               </Link>
