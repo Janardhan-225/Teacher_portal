@@ -23,7 +23,7 @@ const JobBoard = () => {
     mode: [],
     salaryRange: [0, 200000],
     jobType: [],
-    experience: "",
+    experience: "all",
     search: "",
     sortBy: "newest"
   });

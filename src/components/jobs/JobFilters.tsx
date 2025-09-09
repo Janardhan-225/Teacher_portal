@@ -25,7 +25,7 @@ const JobFilters = ({ filters, setFilters }: JobFiltersProps) => {
       mode: [],
       salaryRange: [0, 200000],
       jobType: [],
-      experience: "",
+      experience: "all",
       search: "",
       sortBy: "newest"
     });
@@ -36,7 +36,7 @@ const JobFilters = ({ filters, setFilters }: JobFiltersProps) => {
     ...filters.mode,
     ...filters.jobType,
     filters.location,
-    filters.experience
+    filters.experience === "all" ? "" : filters.experience
   ].filter(Boolean).length + (filters.salaryRange[0] > 0 || filters.salaryRange[1] < 200000 ? 1 : 0);
 
   return (
@@ -182,7 +182,7 @@ const JobFilters = ({ filters, setFilters }: JobFiltersProps) => {
           <CardTitle className="text-sm">Experience Required</CardTitle>
         </CardHeader>
         <CardContent>
-          <Select value={filters.experience} onValueChange={(value) => setFilters({ ...filters, experience: value === "all" ? "" : value })}>
+          <Select value={filters.experience} onValueChange={(value) => setFilters({ ...filters, experience: value })}>
             <SelectTrigger>
               <SelectValue placeholder="Any experience" />
             </SelectTrigger>
