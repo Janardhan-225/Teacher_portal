@@ -1,32 +1,18 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
-import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+import { 
+  LayoutDashboard, Users, FileText, BriefcaseBusiness, 
+  AlertTriangle, BarChart3, CreditCard, Settings, 
+  FileCheck, ChevronRight 
+} from 'lucide-react';
 
 interface AdminSidebarProps {
   adminRole: 'super_admin' | 'admin' | 'moderator' | undefined;
 }
 
 const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminRole }) => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    return savedTheme === 'dark' || (savedTheme === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  });
-
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDarkMode]);
-
-  const handleThemeToggle = () => {
-    setIsDarkMode(prev => !prev);
-  };
+  const location = useLocation();
 
   const canViewUsers = adminRole && ['super_admin', 'admin'].includes(adminRole);
   const canViewContent = adminRole && ['super_admin', 'admin', 'moderator'].includes(adminRole);
@@ -37,31 +23,102 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminRole }) => {
   const canViewSettings = adminRole === 'super_admin';
   const canViewAuditLogs = adminRole === 'super_admin';
 
+  const navigationItems = [
+    {
+      title: 'Dashboard',
+      href: '/admin',
+      icon: LayoutDashboard,
+      show: true,
+    },
+    {
+      title: 'Users',
+      href: '/admin/users',
+      icon: Users,
+      show: canViewUsers,
+    },
+    {
+      title: 'Content',
+      href: '/admin/content',
+      icon: FileText,
+      show: canViewContent,
+    },
+    {
+      title: 'Jobs',
+      href: '/admin/jobs',
+      icon: BriefcaseBusiness,
+      show: canViewJobs,
+    },
+    {
+      title: 'Reports',
+      href: '/admin/reports',
+      icon: AlertTriangle,
+      show: canViewReports,
+    },
+    {
+      title: 'Analytics',
+      href: '/admin/analytics',
+      icon: BarChart3,
+      show: canViewAnalytics,
+    },
+    {
+      title: 'Payments',
+      href: '/admin/payments',
+      icon: CreditCard,
+      show: canViewPayments,
+    },
+    {
+      title: 'Settings',
+      href: '/admin/settings',
+      icon: Settings,
+      show: canViewSettings,
+    },
+    {
+      title: 'Audit Logs',
+      href: '/admin/audit-logs',
+      icon: FileCheck,
+      show: canViewAuditLogs,
+    },
+  ];
+
   return (
-    <aside className="w-64 bg-white dark:bg-gray-800 shadow-md p-4">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-white">
-        Admin Panel <span className="bg-red-500 text-white text-xs px-2 py-1 rounded-full">Badge</span>
-      </h2>
-      <nav>
-        <ul>
-          <li className="mb-2"><Link to="/admin/dashboard" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Dashboard</Link></li>
-          {canViewUsers && <li className="mb-2"><Link to="/admin/users" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Users</Link></li>}
-          {canViewContent && <li className="mb-2"><Link to="/admin/content" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Content</Link></li>}
-          {canViewJobs && <li className="mb-2"><Link to="/admin/jobs" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Jobs</Link></li>}
-          {canViewReports && <li className="mb-2"><Link to="/admin/reports" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Reports</Link></li>}
-          {canViewAnalytics && <li className="mb-2"><Link to="/admin/analytics" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Analytics</Link></li>}
-          {canViewPayments && <li className="mb-2"><Link to="/admin/payments" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Payments</Link></li>}
-          {canViewSettings && <li className="mb-2"><Link to="/admin/settings" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Settings</Link></li>}
-          {canViewAuditLogs && <li className="mb-2"><Link to="/admin/audit-logs" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Audit Logs</Link></li>}
-        </ul>
-      </nav>
-      <div className="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
-        <Label htmlFor="dark-mode-toggle" className="text-gray-700 dark:text-gray-300">Dark Mode</Label>
-        <Switch
-          id="dark-mode-toggle"
-          checked={isDarkMode}
-          onCheckedChange={handleThemeToggle}
-        />
+    <aside className="w-64 border-r bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/50">
+      <div className="flex h-full flex-col">
+        <div className="flex h-16 items-center border-b px-6">
+          <h2 className="text-lg font-semibold">Navigation</h2>
+        </div>
+        
+        <nav className="flex-1 space-y-1 px-3 py-4">
+          {navigationItems.map((item) => {
+            if (!item.show) return null;
+            
+            const isActive = location.pathname === item.href || 
+                           (item.href !== '/admin' && location.pathname.startsWith(item.href));
+            
+            return (
+              <NavLink
+                key={item.href}
+                to={item.href}
+                className={cn(
+                  "group flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-accent hover:text-accent-foreground",
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <div className="flex items-center gap-3">
+                  <item.icon className={cn(
+                    "h-4 w-4 transition-colors",
+                    isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground"
+                  )} />
+                  <span>{item.title}</span>
+                </div>
+                {isActive && (
+                  <ChevronRight className="h-4 w-4 text-primary-foreground" />
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
       </div>
     </aside>
   );

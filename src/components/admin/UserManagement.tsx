@@ -184,7 +184,7 @@ const UserManagement: React.FC = () => {
                     <TableCell>{user.email}</TableCell>
                     <TableCell><Badge variant="secondary">{user.role}</Badge></TableCell>
                     <TableCell>
-                      <Badge variant={user.status === 'active' ? 'default' : user.status === 'suspended' ? 'warning' : 'destructive'}>
+                      <Badge variant={user.status === 'active' ? 'default' : user.status === 'suspended' ? 'outline' : 'destructive'}>
                         {user.status}
                       </Badge>
                     </TableCell>
@@ -247,7 +247,7 @@ const UserManagement: React.FC = () => {
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction 
               onClick={confirmAction}
-              variant={actionType === 'ban' ? 'destructive' : 'default'}
+              className={actionType === 'ban' ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90' : ''}
             >
               {actionType === 'suspend' ? 'Confirm Suspend' : 'Confirm Ban'}
             </AlertDialogAction>

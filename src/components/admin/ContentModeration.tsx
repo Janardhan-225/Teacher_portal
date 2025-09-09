@@ -309,7 +309,7 @@ const ContentModeration: React.FC = () => {
                     <TableCell>
                       <Badge variant={
                         report.status === 'open' ? 'destructive' :
-                        report.status === 'in_review' ? 'warning' :
+                        report.status === 'in_review' ? 'outline' :
                         report.status === 'resolved' ? 'default' :
                         'secondary'
                       }>

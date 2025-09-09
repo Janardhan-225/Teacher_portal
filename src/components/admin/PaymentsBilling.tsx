@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Transaction } from '@/lib/types';
 import { Download, MoreHorizontal } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const mockTransactions: Transaction[] = [
   {
@@ -161,7 +162,7 @@ const PaymentsBilling: React.FC = () => {
                       <Badge variant={
                         transaction.status === 'completed' ? 'default' :
                         transaction.status === 'pending' ? 'secondary' :
-                        transaction.status === 'disputed' ? 'warning' :
+                        transaction.status === 'disputed' ? 'outline' :
                         'destructive'
                       }>
                         {transaction.status}

@@ -163,7 +163,7 @@ const ReportsDisputes: React.FC = () => {
                     <TableCell>
                       <Badge variant={
                         report.status === 'open' ? 'destructive' :
-                        report.status === 'in_review' ? 'warning' :
+                        report.status === 'in_review' ? 'outline' :
                         report.status === 'resolved' ? 'default' :
                         'secondary'
                       }>
@@ -223,7 +223,7 @@ const ReportsDisputes: React.FC = () => {
               <p><strong>Type:</strong> {selectedReport.type}</p>
               <p><strong>Status:</strong> <Badge variant={
                       selectedReport.status === 'open' ? 'destructive' :
-                      selectedReport.status === 'in_review' ? 'warning' :
+                      selectedReport.status === 'in_review' ? 'outline' :
                       selectedReport.status === 'resolved' ? 'default' :
                       'secondary'
                     }>{selectedReport.status}</Badge></p>
